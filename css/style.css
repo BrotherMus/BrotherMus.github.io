@@ -159,6 +159,23 @@ a:active, button:active { filter: brightness(.85); }
 .nav-link.nav-cv::after { display: none; }
 .nav-link.nav-cv:hover { color: var(--cyan-ink); background: #67e8f9; }
 
+/* Creative dropdown: opens on hover, or with the ▾ button for keyboard and touch (js/main.js initNavDropdowns) */
+.nav-item { position: relative; display: flex; align-items: center; gap: 2px; }
+.nav-sub-toggle { width: 22px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.nav-sub-toggle span { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.nav-sub-toggle:hover, .has-sub.is-open .nav-sub-toggle { color: var(--ink); }
+.has-sub.is-open .nav-sub-toggle span { transform: translateY(1px) rotate(-135deg); }
+.nav-sub {
+  --cut: 10px; position: absolute; top: calc(100% + 10px); left: -14px; z-index: 110; min-width: 200px; display: none; padding: 8px;
+  background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-strong), 0 18px 40px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+.nav-sub::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.has-sub:hover .nav-sub, .has-sub.is-open .nav-sub { display: grid; }
+.nav-sub a { padding: 9px 12px; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: .03em; color: var(--ink-2); border-left: 2px solid transparent; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+.nav-sub a:hover { color: var(--ink); background: color-mix(in srgb, var(--magenta) 10%, transparent); border-left-color: var(--magenta); }
+.nav-sub a:focus-visible { outline-offset: -2px; }
+
 .menu-toggle, .theme-toggle { flex: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; padding: 0; display: grid; place-items: center; place-content: center; }
 .menu-toggle { display: none; gap: 5px; }
 .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); transition: transform .2s ease, opacity .2s ease; }
@@ -265,6 +282,15 @@ a:active, button:active { filter: brightness(.85); }
   .nav-link.nav-contact { margin: 16px 0 0; text-align: center; font-size: 1.125rem; border-bottom: 0; }
   .nav-link.nav-contact::after { display: block; }
   .nav-link.nav-contact + .nav-cv { margin-top: 10px; }
+  /* In the mobile menu the Creative categories are always listed, indented under Creative. */
+  .nav-item { display: block; }
+  .nav-sub-toggle { display: none; }
+  .nav-sub, .has-sub:hover .nav-sub { position: static; display: grid; min-width: 0; padding: 0 0 8px 18px; background: none; box-shadow: none; clip-path: none; border-bottom: 1px solid var(--line); }
+  .nav-sub::before { display: none; }
+  .nav-sub a { padding: 10px 0; font-size: 1.0625rem; }
+  .nav-sub a::before { content: '– '; color: var(--ink-3); }
+  .nav-sub a:hover { background: none; }
+  .has-sub .nav-link { border-bottom: 0; padding-bottom: 6px; }
   body.menu-open { overflow: hidden; }
 }
 @media (max-width: 640px) {

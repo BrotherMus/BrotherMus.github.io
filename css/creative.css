@@ -150,6 +150,43 @@
 .tt-card:hover, .tt-card:focus-visible { transform: translateY(-5px) rotate(-1deg); border-color: var(--magenta); }
 .tt-card:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
 
+/* Category tabs (All / Video / Graphic design): a sticky bar under the header, and a numbered band at the start of each category */
+[data-cat][hidden] { display: none !important; }
+.cat-bar {
+  position: sticky; top: var(--header-h); z-index: 50; border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.cat-bar-inner { display: flex; align-items: center; gap: 10px 18px; padding-block: 12px; overflow-x: auto; scrollbar-width: none; }
+.cat-bar-inner::-webkit-scrollbar { display: none; }
+.cat-bar-label { flex: none; }
+.cat-tabs { display: flex; gap: 8px; }
+.cat-tab {
+  --cut: 8px; flex: none; display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-2); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-strong);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.cat-tab small { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-xs); letter-spacing: 0; color: var(--ink-3); }
+.cat-tab:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--magenta-text); }
+.cat-tab[aria-pressed="true"] { color: var(--page-ink, #0b1020); background: var(--magenta); box-shadow: none; }
+.cat-tab[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.cat-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+
+.cat-band { padding-top: clamp(56px, 7vw, 96px); }
+.cat-band-inner { display: flex; align-items: center; gap: 18px 28px; padding-bottom: 18px; border-bottom: 2px solid color-mix(in srgb, var(--magenta) 55%, transparent); }
+.cat-index { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: .85; color: transparent; -webkit-text-stroke: 2px var(--magenta); }
+.cat-name { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--fs-2); line-height: 1; }
+.cat-desc { margin-top: 6px; color: var(--ink-2); }
+.cat-band + .section { border-top: 0; padding-top: clamp(40px, 5vw, 64px); }
+.cat-band { scroll-margin-top: calc(var(--header-h) + 40px); }
+@media (max-width: 560px) {
+  .cat-bar-label, .cat-tab small { display: none; }
+  .cat-tabs { flex: 1; }
+  .cat-tab { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: var(--fs-xs); }
+}
+
 /* Short clips (Intisari Media): same cards, but the top tag names the page and each title carries its source credit. */
 .clips-note { margin-top: 12px; font-size: var(--fs-sm); color: var(--ink-3); max-width: 56ch; }
 .clips-badge { color: #0b1020; background: var(--amber); box-shadow: -3px -3px 0 var(--cyan), 3px 3px 0 var(--magenta); }

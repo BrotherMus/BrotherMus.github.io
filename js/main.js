@@ -341,7 +341,7 @@
       menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       document.body.classList.toggle('menu-open', open);
     });
-    navLinks.forEach(function (link) {
+    navLinks.concat([...document.querySelectorAll('.nav-sub a')]).forEach(function (link) {
       link.addEventListener('click', closeMenu);
     });
     document.addEventListener('click', function (event) {
@@ -415,7 +415,94 @@
     counters.forEach(function (counter) { observer.observe(counter); });
   }
 
+  // Header dropdowns (Creative ▾). Mouse users get it on hover through CSS; the ▾ button opens it for keyboard and touch.
+  // Escape or a click outside closes it.
+  function initNavDropdowns() {
+    const items = [...document.querySelectorAll('.has-sub')];
+    if (!items.length) return;
+    function close(item, returnFocus) {
+      const toggle = item.querySelector('.nav-sub-toggle');
+      item.classList.remove('is-open');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        if (returnFocus) toggle.focus();
+      }
+    }
+    items.forEach(function (item) {
+      const toggle = item.querySelector('.nav-sub-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        const open = !item.classList.contains('is-open');
+        items.forEach(function (other) { if (other !== item) close(other, false); });
+        item.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      item.querySelectorAll('.nav-sub a').forEach(function (link) {
+        link.addEventListener('click', function () { close(item, false); });
+      });
+    });
+    document.addEventListener('click', function (event) {
+      items.forEach(function (item) { if (!item.contains(event.target)) close(item, false); });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      items.forEach(function (item) { if (item.classList.contains('is-open')) close(item, item.contains(document.activeElement)); });
+    });
+  }
+
+  // Creative page: category tabs (All / Video / Graphic design) show only the sections marked with that data-cat.
+  // "about" sections (the overview) only show under All. #video and #graphic-design in the URL open that tab.
+  function initCategoryTabs() {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll('[data-cat-filter]'));
+    if (!tabs.length) return;
+    const parts = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+    const bar = document.querySelector('.cat-bar');
+    const header = document.querySelector('.site-header');
+    const hashFor = { video: '#video', design: '#graphic-design' };
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function scrollToCategory(category, smooth) {
+      const target = document.querySelector('[data-cat="' + (category === 'all' ? 'video' : category) + '"]');
+      if (!target) return;
+      const offset = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: smooth && !reducedMotion ? 'smooth' : 'instant' });
+    }
+
+    function apply(category, scroll) {
+      tabs.forEach(function (tab) { tab.setAttribute('aria-pressed', String(tab.dataset.catFilter === category)); });
+      parts.forEach(function (part) { part.hidden = category !== 'all' && part.dataset.cat !== category; });
+      if (scroll) scrollToCategory(category, true);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const category = tab.dataset.catFilter;
+        apply(category, true);
+        const hash = hashFor[category] || '';
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
+      });
+    });
+
+    function categoryFromHash() {
+      return Object.keys(hashFor).find(function (key) { return hashFor[key] === window.location.hash; });
+    }
+    const fromHash = categoryFromHash();
+    if (fromHash) {
+      apply(fromHash, false);
+      // Arriving from another page: jump to the category once images and fonts have settled the layout.
+      if (document.readyState === 'complete') scrollToCategory(fromHash, false);
+      else window.addEventListener('load', function () { scrollToCategory(fromHash, false); });
+    }
+    // A link to creative#video or creative#graphic-design while already on the page (e.g. from the header dropdown).
+    window.addEventListener('hashchange', function () {
+      const category = categoryFromHash();
+      if (category) apply(category, true);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initCategoryTabs();
+    initNavDropdowns();
     renderProjectIndex();
     renderGames();
     renderVideoWork();

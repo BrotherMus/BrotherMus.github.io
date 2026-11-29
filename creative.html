@@ -24,11 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202611300559">
-  <link rel="stylesheet" href="css/home.css?v=202611300559">
-  <link rel="stylesheet" href="css/pages.css?v=202611300559">
-  <link rel="stylesheet" href="css/creative.css?v=202611300559">
-  <link rel="stylesheet" href="css/chat.css?v=202611300559">
+  <link rel="stylesheet" href="css/style.css?v=202611300659">
+  <link rel="stylesheet" href="css/home.css?v=202611300659">
+  <link rel="stylesheet" href="css/pages.css?v=202611300659">
+  <link rel="stylesheet" href="css/creative.css?v=202611300659">
+  <link rel="stylesheet" href="css/chat.css?v=202611300659">
 </head>
 <body class="page-shell page-creative">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -41,7 +41,15 @@
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a class="nav-link" href="./">Home</a>
         <a class="nav-link" href="games">Games</a>
-        <a class="nav-link" href="creative" aria-current="page">Creative</a>
+        <div class="nav-item has-sub">
+          <a class="nav-link" href="creative" aria-current="page">Creative</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-creative" aria-label="Show Creative categories"><span aria-hidden="true"></span></button>
+          <div id="nav-sub-creative" class="nav-sub">
+            <a href="creative">All creative</a>
+            <a href="creative#video">Video</a>
+            <a href="creative#graphic-design">Graphic design</a>
+          </div>
+        </div>
         <a class="nav-link" href="leadership">Leadership</a>
         <a class="nav-link" href="career">Career</a>
         <a class="nav-link nav-contact" href="./#contact">Contact</a>
@@ -72,33 +80,45 @@
       </div>
     </section>
 
-    <section id="social" class="section section-social" aria-labelledby="social-title">
+    <nav class="cat-bar" aria-label="Creative categories">
+      <div class="container cat-bar-inner">
+        <span class="label cat-bar-label">Show</span>
+        <div class="cat-tabs" role="group" aria-label="Filter by category">
+          <button class="cat-tab" type="button" data-cat-filter="all" aria-pressed="true">All</button>
+          <button class="cat-tab" type="button" data-cat-filter="video" aria-pressed="false">Video <small>3</small></button>
+          <button class="cat-tab" type="button" data-cat-filter="design" aria-pressed="false">Graphic design <small>1</small></button>
+        </div>
+      </div>
+    </nav>
+
+    <div id="video" class="cat-band" data-cat="video">
+      <div class="container cat-band-inner">
+        <span class="cat-index" aria-hidden="true">01</span>
+        <div><p class="cat-name">Video</p><p class="cat-desc">Edited by hand, short clips edited with AI, and AI-made TikToks.</p></div>
+      </div>
+    </div>
+
+    <section id="video-edits" class="section" data-cat="video" aria-labelledby="video-title">
       <div class="container">
-        <div class="section-head">
-          <h2 id="social-title" class="display">Content made<br>with AI</h2>
-          <div class="section-head-side">
-            <p class="section-lead">I run the Musidev Games TikTok: short game-dev tips and memes for developers, made with AI.</p>
+        <div id="video-work" class="video-block" hidden>
+          <div class="video-head">
+            <h2 id="video-title" class="sub-title">Video work</h2>
+            <p class="label" id="video-credit"></p>
           </div>
+          <div id="video-more" class="playlist-callout" hidden>
+            <div class="playlist-callout-text">
+              <p class="label">Full playlist</p>
+              <h3 class="playlist-callout-title" data-video-more-title>Video editing playlist</h3>
+              <p data-video-more-text></p>
+            </div>
+            <a class="btn playlist-btn" data-video-more-link href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div id="video-gallery" class="video-gallery"></div>
         </div>
-        <div class="tt-profile">
-          <span class="tt-badge" aria-hidden="true">TikTok</span>
-          <div class="tt-who"><strong>Musidev Games</strong><span>@musidevgames</span></div>
-          <dl class="tt-stats"><div><dt>Videos</dt><dd>20</dd></div><div><dt>Total views</dt><dd>5,100+</dd></div></dl>
-          <a class="btn btn-outline" href="https://www.tiktok.com/@musidevgames" target="_blank" rel="noreferrer">Follow on TikTok <span aria-hidden="true">↗</span></a>
-        </div>
-        <h3 class="tt-heading">Most viewed <small>Views as of 9 Nov 2026</small></h3>
-        <ul class="tt-grid">
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703638709853277458" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703638709853277458.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">444 views</span><span class="tt-title">&quot;Can you make GTA? Budget RM50, by Friday&quot;</span></a></li>
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703639542535900424" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703639542535900424.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">404 views</span><span class="tt-title">Stop copy-pasting your game data: ScriptableObjects</span></a></li>
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703634109494512902" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703634109494512902.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">396 views</span><span class="tt-title">&quot;Where is my file??&quot;</span></a></li>
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703643700747947272" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703643700747947272.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">356 views</span><span class="tt-title">Game Feel EP.03: hits that feel strong</span></a></li>
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703642553853250823" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703642553853250823.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">340 views</span><span class="tt-title">Guess the engine: true or false?</span></a></li>
-          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703644832249646388" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703644832249646388.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">333 views</span><span class="tt-title">&quot;Works in Editor but not in build?&quot;</span></a></li>
-        </ul>
       </div>
     </section>
 
-    <section id="clips" class="section section-social section-clips" aria-labelledby="clips-title">
+    <section id="clips" class="section section-social section-clips" data-cat="video" aria-labelledby="clips-title">
       <div class="container">
         <div class="section-head">
           <h2 id="clips-title" class="display">Short clips,<br>edited with AI</h2>
@@ -125,7 +145,52 @@
       </div>
     </section>
 
-    <section id="multimedia" class="section" aria-labelledby="multimedia-title">
+    <section id="social" class="section section-social" data-cat="video" aria-labelledby="social-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="social-title" class="display">Content made<br>with AI</h2>
+          <div class="section-head-side">
+            <p class="section-lead">I run the Musidev Games TikTok: short game-dev tips and memes for developers, made with AI.</p>
+          </div>
+        </div>
+        <div class="tt-profile">
+          <span class="tt-badge" aria-hidden="true">TikTok</span>
+          <div class="tt-who"><strong>Musidev Games</strong><span>@musidevgames</span></div>
+          <dl class="tt-stats"><div><dt>Videos</dt><dd>20</dd></div><div><dt>Total views</dt><dd>5,100+</dd></div></dl>
+          <a class="btn btn-outline" href="https://www.tiktok.com/@musidevgames" target="_blank" rel="noreferrer">Follow on TikTok <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3 class="tt-heading">Most viewed <small>Views as of 9 Nov 2026</small></h3>
+        <ul class="tt-grid">
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703638709853277458" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703638709853277458.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">444 views</span><span class="tt-title">&quot;Can you make GTA? Budget RM50, by Friday&quot;</span></a></li>
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703639542535900424" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703639542535900424.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">404 views</span><span class="tt-title">Stop copy-pasting your game data: ScriptableObjects</span></a></li>
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703634109494512902" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703634109494512902.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">396 views</span><span class="tt-title">&quot;Where is my file??&quot;</span></a></li>
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703643700747947272" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703643700747947272.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">356 views</span><span class="tt-title">Game Feel EP.03: hits that feel strong</span></a></li>
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703642553853250823" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703642553853250823.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">340 views</span><span class="tt-title">Guess the engine: true or false?</span></a></li>
+          <li><a class="tt-card" href="https://www.tiktok.com/@musidevgames/video/7703644832249646388" target="_blank" rel="noreferrer"><img src="assets/social/tiktok/7703644832249646388.webp" alt="" width="486" height="648" loading="lazy" onerror="this.hidden=true"><span class="tt-views">333 views</span><span class="tt-title">&quot;Works in Editor but not in build?&quot;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="graphic-design" class="cat-band" data-cat="design">
+      <div class="container cat-band-inner">
+        <span class="cat-index" aria-hidden="true">02</span>
+        <div><p class="cat-name">Graphic design</p><p class="cat-desc">Brochures, bunting and print material.</p></div>
+      </div>
+    </div>
+
+    <section id="design" class="section" data-cat="design" aria-labelledby="design-title">
+      <div class="container">
+        <div id="design-work" class="video-block design-block" hidden>
+          <div class="video-head">
+            <h2 id="design-title" class="sub-title">Design work</h2>
+            <p class="label" id="design-credit"></p>
+          </div>
+          <div id="design-gallery" class="design-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="multimedia" class="section" data-cat="about" aria-labelledby="multimedia-title">
       <span id="practice" class="anchor-alias" aria-hidden="true"></span>
       <div class="container">
         <div class="section-head">
@@ -138,38 +203,6 @@
           <li class="sticker"><h3>3D modeling</h3><p>3D modeling and asset production in Blender.</p></li>
           <li class="sticker"><h3>Presentation &amp; product materials</h3><p>Graphics, presentations and commercialization materials that support products, demonstrations and stakeholder communication.</p></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container">
-        <div id="video-work" class="video-block" hidden>
-          <div class="video-head">
-            <h2 id="video-title" class="sub-title">Video work</h2>
-            <p class="label" id="video-credit"></p>
-          </div>
-          <div id="video-more" class="playlist-callout" hidden>
-            <div class="playlist-callout-text">
-              <p class="label">Full playlist</p>
-              <h3 class="playlist-callout-title" data-video-more-title>Video editing playlist</h3>
-              <p data-video-more-text></p>
-            </div>
-            <a class="btn playlist-btn" data-video-more-link href="#" target="_blank" rel="noopener noreferrer"></a>
-          </div>
-          <div id="video-gallery" class="video-gallery"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="design-title">
-      <div class="container">
-        <div id="design-work" class="video-block design-block" hidden>
-          <div class="video-head">
-            <h2 id="design-title" class="sub-title">Design work</h2>
-            <p class="label" id="design-credit"></p>
-          </div>
-          <div id="design-gallery" class="design-gallery"></div>
-        </div>
         <div class="practice-block split creative-split">
           <div class="split-side"><h3 class="sub-title">Creative work, backed by technical delivery.</h3></div>
           <div class="split-main practice-grid">
@@ -201,10 +234,10 @@
     <div class="lightbox-inner"><button class="lightbox-close" type="button" aria-label="Close design viewer">×</button><p id="lightbox-label" class="sr-only">Design viewer</p><button class="lightbox-control lightbox-prev" type="button" aria-label="Previous design">←</button><figure><img data-lightbox-image alt=""><div class="media-placeholder" data-lightbox-placeholder hidden>Design unavailable</div><figcaption><span data-lightbox-counter>1 / 1</span><span data-lightbox-caption></span></figcaption></figure><button class="lightbox-control lightbox-next" type="button" aria-label="Next design">→</button></div>
   </div>
 
-  <script src="js/projects-data.js?v=202611300559"></script>
-  <script src="js/multimedia-data.js?v=202611300559"></script>
-  <script src="js/main.js?v=202611300559"></script>
-  <script src="js/chat-data.js?v=202611300559"></script>
-  <script src="js/chat.js?v=202611300559"></script>
+  <script src="js/projects-data.js?v=202611300659"></script>
+  <script src="js/multimedia-data.js?v=202611300659"></script>
+  <script src="js/main.js?v=202611300659"></script>
+  <script src="js/chat-data.js?v=202611300659"></script>
+  <script src="js/chat.js?v=202611300659"></script>
 </body>
 </html>

@@ -23,11 +23,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202611300559">
-  <link rel="stylesheet" href="css/home.css?v=202611300559">
-  <link rel="stylesheet" href="css/pages.css?v=202611300559">
-  <link rel="stylesheet" href="css/career.css?v=202611300559">
-  <link rel="stylesheet" href="css/chat.css?v=202611300559">
+  <link rel="stylesheet" href="css/style.css?v=202611300659">
+  <link rel="stylesheet" href="css/home.css?v=202611300659">
+  <link rel="stylesheet" href="css/pages.css?v=202611300659">
+  <link rel="stylesheet" href="css/career.css?v=202611300659">
+  <link rel="stylesheet" href="css/chat.css?v=202611300659">
 </head>
 <body class="page-shell page-career">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -40,7 +40,15 @@
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a class="nav-link" href="./">Home</a>
         <a class="nav-link" href="games">Games</a>
-        <a class="nav-link" href="creative">Creative</a>
+        <div class="nav-item has-sub">
+          <a class="nav-link" href="creative">Creative</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-creative" aria-label="Show Creative categories"><span aria-hidden="true"></span></button>
+          <div id="nav-sub-creative" class="nav-sub">
+            <a href="creative">All creative</a>
+            <a href="creative#video">Video</a>
+            <a href="creative#graphic-design">Graphic design</a>
+          </div>
+        </div>
         <a class="nav-link" href="leadership">Leadership</a>
         <a class="nav-link" href="career" aria-current="page">Career</a>
         <a class="nav-link nav-contact" href="./#contact">Contact</a>
@@ -164,9 +172,9 @@
     </div>
   </footer>
 
-  <script src="js/projects-data.js?v=202611300559"></script>
-  <script src="js/main.js?v=202611300559"></script>
-  <script src="js/chat-data.js?v=202611300559"></script>
-  <script src="js/chat.js?v=202611300559"></script>
+  <script src="js/projects-data.js?v=202611300659"></script>
+  <script src="js/main.js?v=202611300659"></script>
+  <script src="js/chat-data.js?v=202611300659"></script>
+  <script src="js/chat.js?v=202611300659"></script>
 </body>
 </html>
