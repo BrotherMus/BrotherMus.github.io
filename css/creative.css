@@ -150,6 +150,12 @@
 .tt-card:hover, .tt-card:focus-visible { transform: translateY(-5px) rotate(-1deg); border-color: var(--magenta); }
 .tt-card:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
 
+/* Short clips (Intisari Media): same cards, but the top tag names the page and each title carries its source credit. */
+.clips-note { margin-top: 12px; font-size: var(--fs-sm); color: var(--ink-3); max-width: 56ch; }
+.clips-badge { color: #0b1020; background: var(--amber); box-shadow: -3px -3px 0 var(--cyan), 3px 3px 0 var(--magenta); }
+.tt-page::before { content: none; }
+.tt-title small { display: block; margin-top: 6px; font-size: var(--fs-xs); font-weight: 500; line-height: 1.35; color: rgba(255, 255, 255, .78); }
+
 @media (max-width: 1080px) { .tt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .tt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
