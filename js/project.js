@@ -14,7 +14,7 @@
       ? '--accent-a: var(--magenta); --accent-b: var(--cyan); --accent-text: var(--magenta-text);'
       : '--accent-a: var(--cyan); --accent-b: var(--magenta); --accent-text: var(--cyan-text);';
   }
-  const typeLabels = { professional: 'Full-time job', personal: 'Own game', client: 'Freelance', subproject: 'Part of a project' };
+  const typeLabels = { professional: 'Full-time job', personal: 'Own game', software: 'Own app', client: 'Freelance', subproject: 'Part of a project' };
   const params = new URLSearchParams(window.location.search);
   const projectId = params.get('id');
   const project = projects.find(function (item) { return item.id === projectId; });

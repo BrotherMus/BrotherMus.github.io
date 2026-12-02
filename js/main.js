@@ -4,7 +4,7 @@
   // Skip any incomplete records (for example leftover empty objects) so they never render as blank cards.
   const projects = (Array.isArray(window.PROJECTS) ? window.PROJECTS : []).filter(function (project) { return project && project.id && project.title; });
   const display = window.PROJECT_DISPLAY || {};
-  const typeLabels = { professional: 'Full-time job', client: 'Freelance', personal: 'Own game', subproject: 'Part of a project' };
+  const typeLabels = { professional: 'Full-time job', client: 'Freelance', personal: 'Own game', software: 'Own app', subproject: 'Part of a project' };
   const projectIndex = document.querySelector('#project-index');
   const projectCategoryStatus = document.querySelector('#project-category-status');
   const featuredProjectIds = display.shown || ['appsgoolee', 'mr-diy-game', 'typerush'];
@@ -32,9 +32,12 @@
     return featuredProjectIds.indexOf(project.id) !== -1;
   }
   const shownProjects = projects.filter(isShown);
+  // Apps (projectType 'software', such as E.D.I.T.H.) show on the homepage but not in the games list or the game counts.
+  function isGame(project) { return project.projectType !== 'software'; }
 
   function engineOf(project) {
     const stack = (project.technologies || []).concat(project.platforms || [], [project.category]).join(' ');
+    if (/electron/i.test(stack)) return 'Electron';
     if (/roblox/i.test(stack)) return 'Roblox';
     if (/unity/i.test(stack)) return 'Unity';
     return 'Web';
@@ -124,7 +127,7 @@
     const container = document.querySelector('#games-sections');
     if (!container) return;
     const usedIds = {};
-    container.innerHTML = orderedProjects().map(function (project, index) {
+    container.innerHTML = orderedProjects().filter(isGame).map(function (project, index) {
       const group = groupOf(project);
       const lead = [project.company, engineOf(project)].filter(Boolean).join(' · ');
       // The first game of each kind gets the jump-link id (#full-time, #freelance, #own); later ones use their project id.
@@ -507,7 +510,7 @@
     renderGames();
     renderVideoWork();
     renderDesignWork();
-    document.querySelectorAll('[data-project-total]').forEach(function (element) { element.textContent = String(shownProjects.length); });
+    document.querySelectorAll('[data-project-total]').forEach(function (element) { element.textContent = String(shownProjects.filter(isGame).length); });
     initTheme();
     initNavigation();
     initMoreButtons();

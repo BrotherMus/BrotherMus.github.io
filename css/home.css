@@ -376,6 +376,7 @@ a.contact-item:hover strong { color: var(--cyan-text); }
 .engine-unity { color: var(--ink-2); }
 .engine-roblox { color: var(--rose-text); background: rgba(251, 113, 133, .1); }
 .engine-web { color: var(--ink-3); }
+.engine-electron { color: var(--cyan-text); }
 .case-type .engine { margin: 0 0 0 6px; }
 .engine-ai { color: var(--violet-text); background: rgba(167, 139, 250, .12); }
 .case-type .engine + .engine { margin-left: 4px; }
