@@ -57,9 +57,10 @@
   scrollbar-color: var(--magenta) #05070f;
 }
 .page-creative .video-grid { width: fit-content; max-width: 100%; }
-.page-creative .video-card { flex: 0 0 min(400px, 78vw); scroll-snap-align: start; }
-/* The first reel (the VR Goolee launch) is the featured piece */
-.page-creative .video-group:first-child .video-card { flex-basis: min(720px, 82vw); }
+/* 360px so three reels (the Top picks) fit one row on a wide screen; narrower screens scroll the strip */
+.page-creative .video-card { flex: 0 0 min(360px, 78vw); scroll-snap-align: start; }
+/* A lone reel in the first group is featured larger */
+.page-creative .video-group:first-child .video-card:only-child { flex-basis: min(720px, 82vw); }
 .page-creative .video-frame { clip-path: none; outline: 1px solid rgba(255, 255, 255, .08); }
 .page-creative .video-card figcaption { color: #c9d3f0; padding: 0 2px; }
 .page-creative .video-card figcaption a { color: #c9d3f0; }
@@ -78,6 +79,21 @@
 }
 .page-creative #video-more[hidden] { display: none; }
 .page-creative #video-more::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--magenta); }
+/* Playlist cover: a chamfered 16:9 thumbnail with two offset layers behind it, so it reads as a stack (a playlist) */
+.page-creative .playlist-thumb { --cut: 10px; position: relative; display: block; flex: 0 0 auto; width: clamp(180px, 22vw, 260px); aspect-ratio: 16 / 9; margin: 8px 10px 0 0; }
+.page-creative .playlist-thumb[hidden] { display: none; }
+.page-creative .playlist-thumb::before, .page-creative .playlist-thumb::after {
+  content: ''; position: absolute; inset: 0;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.page-creative .playlist-thumb::before { transform: translate(10px, -8px); background: color-mix(in srgb, var(--magenta) 30%, var(--panel)); }
+.page-creative .playlist-thumb::after { transform: translate(5px, -4px); background: color-mix(in srgb, var(--magenta) 55%, var(--panel)); }
+.page-creative .playlist-thumb img {
+  position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--panel-2);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.page-creative .playlist-thumb .video-play-icon { z-index: 2; width: 46px; height: 46px; }
+.page-creative .playlist-thumb:hover .video-play-icon { background: var(--cyan); }
 .playlist-callout-text { flex: 1 1 320px; display: grid; gap: 6px; }
 .playlist-callout-text .label { color: var(--magenta-text); }
 .playlist-callout-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.05; }
@@ -88,6 +104,7 @@
 @media (max-width: 560px) {
   .page-creative #video-more { padding: 22px 20px 22px 24px; }
   .page-creative .playlist-btn { flex: 1 1 100%; }
+  .page-creative .playlist-thumb { width: calc(100% - 10px); }
 }
 
 /* Design work pinned to the wall */

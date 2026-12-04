@@ -163,8 +163,10 @@
     const gallery = document.querySelector('#video-gallery');
     if (!data || !block || !gallery) return;
     const groups = (data.groups || []).filter(function (group) { return group && Array.isArray(group.videos) && group.videos.some(hasVideo); });
-    if (!groups.length) return;
+    // With no videos, the section still shows when there is a playlist link.
+    if (!groups.length && !data.moreUrl) return;
 
+    gallery.hidden = !groups.length;
     gallery.innerHTML = groups.map(function (group) {
       return '<div class="video-group"><h3 class="video-group-title">' + escapeHtml(group.title) + '</h3><div class="video-grid">' +
         group.videos.filter(hasVideo).map(videoCardMarkup).join('') + '</div></div>';
@@ -207,6 +209,15 @@
         moreText.textContent = data.moreText || '';
         moreText.hidden = !data.moreText;
       }
+      // Playlist cover thumbnail (a second, mouse-only way in; the button stays the keyboard link). Hidden if it fails to load.
+      const thumb = more.querySelector('[data-video-more-thumb]');
+      const thumbImg = thumb && thumb.querySelector('img');
+      if (thumbImg && data.moreThumb) {
+        thumb.href = data.moreUrl;
+        thumbImg.onerror = function () { thumb.hidden = true; };
+        thumbImg.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(data.moreThumb) + '/hqdefault.jpg';
+        thumb.hidden = false;
+      }
       more.hidden = false;
     }
     block.hidden = false;
@@ -226,7 +237,9 @@
     gallery.innerHTML = designs.map(function (design) {
       return '<div class="design-group"><h3 class="video-group-title">' + escapeHtml(design.title) + (design.note ? ' <span>· ' + escapeHtml(design.note) + '</span>' : '') + '</h3><div class="design-grid">' +
         design.pages.map(function (page, pageIndex) {
-          const index = pages.push({ src: page.src, alt: page.alt || design.title, caption: design.title + (design.pages.length > 1 ? ' · page ' + (pageIndex + 1) + ' of ' + design.pages.length : '') }) - 1;
+          // An optional page caption says what that page is (e.g. "The photo I traced from"); otherwise "page n of m".
+          const pageLabel = page.caption ? ' · ' + page.caption : (design.pages.length > 1 ? ' · page ' + (pageIndex + 1) + ' of ' + design.pages.length : '');
+          const index = pages.push({ src: page.src, alt: page.alt || design.title, caption: design.title + pageLabel }) - 1;
           return '<button class="design-thumb" type="button" data-design-index="' + index + '" aria-label="View larger: ' + escapeHtml(pages[index].caption) + '">' +
             '<img src="' + escapeHtml(page.thumb || page.src) + '" alt="' + escapeHtml(pages[index].alt) + '" loading="lazy" onerror="this.parentElement.classList.add(\'is-missing\')"></button>';
         }).join('') + '</div></div>';
