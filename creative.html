@@ -24,11 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612062321">
-  <link rel="stylesheet" href="css/home.css?v=202612062321">
-  <link rel="stylesheet" href="css/pages.css?v=202612062321">
-  <link rel="stylesheet" href="css/creative.css?v=202612062321">
-  <link rel="stylesheet" href="css/chat.css?v=202612062321">
+  <link rel="stylesheet" href="css/style.css?v=202612070156">
+  <link rel="stylesheet" href="css/home.css?v=202612070156">
+  <link rel="stylesheet" href="css/pages.css?v=202612070156">
+  <link rel="stylesheet" href="css/creative.css?v=202612070156">
+  <link rel="stylesheet" href="css/chat.css?v=202612070156">
 </head>
 <body class="page-shell page-creative">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -87,6 +87,7 @@
           <button class="cat-tab" type="button" data-cat-filter="all" aria-pressed="true">All</button>
           <button class="cat-tab" type="button" data-cat-filter="video" aria-pressed="false">Video <small>3</small></button>
           <button class="cat-tab" type="button" data-cat-filter="design" aria-pressed="false">Graphic design <small>1</small></button>
+          <button class="cat-tab" type="button" data-cat-filter="3d" aria-pressed="false">3D <small>1</small></button>
         </div>
       </div>
     </nav>
@@ -175,7 +176,7 @@
     <div id="graphic-design" class="cat-band" data-cat="design">
       <div class="container cat-band-inner">
         <span class="cat-index" aria-hidden="true">02</span>
-        <div><p class="cat-name">Graphic design</p><p class="cat-desc">Brochures, bunting and print material.</p></div>
+        <div><p class="cat-name">Graphic design</p><p class="cat-desc">Posters, brochures, bunting and print material, some made with AI.</p></div>
       </div>
     </div>
 
@@ -187,6 +188,91 @@
             <p class="label" id="design-credit"></p>
           </div>
           <div id="design-gallery" class="design-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="3d" class="cat-band" data-cat="3d">
+      <div class="container cat-band-inner">
+        <span class="cat-index" aria-hidden="true">03</span>
+        <div><p class="cat-name">3D</p><p class="cat-desc">Models you can spin and place with AR, interior renders and a 3D product ad.</p></div>
+      </div>
+    </div>
+
+    <section id="three-d" class="section" data-cat="3d" aria-labelledby="three-d-title">
+      <div class="container">
+        <div class="video-block">
+          <div class="video-head">
+            <h2 id="three-d-title" class="sub-title">3D work</h2>
+            <p class="label">Sample work for Double Scape Creative</p>
+          </div>
+
+          <div class="d3-block">
+            <h3 class="video-group-title">Product 3D &amp; AR</h3>
+            <div class="d3-models" data-models>
+              <div class="frame d3-viewer">
+                <model-viewer src="assets/multimedia/3d/kopitiam-set.glb" poster="assets/multimedia/3d/kopitiam-set.webp" alt="3D model of a kopitiam table set" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" touch-action="pan-y" shadow-intensity="1" exposure="1.05" camera-orbit="35deg 70deg auto" ar ar-modes="webxr scene-viewer quick-look" loading="lazy">
+                  <button slot="ar-button" class="btn d3-ar" type="button">View in your room</button>
+                </model-viewer>
+              </div>
+              <div class="d3-info">
+                <p class="d3-hint">Drag to spin, scroll or pinch to zoom. On a phone, tap View in your room to place it with AR.</p>
+                <div class="d3-tabs" role="tablist" aria-label="Choose a 3D model">
+                  <button class="d3-tab" type="button" role="tab" aria-selected="true" aria-controls="d3-kopitiam-set" data-src="assets/multimedia/3d/kopitiam-set.glb">Kopitiam set</button>
+                  <button class="d3-tab" type="button" role="tab" aria-selected="false" aria-controls="d3-kopitiam-table" data-src="assets/multimedia/3d/kopitiam-table.glb">Table</button>
+                  <button class="d3-tab" type="button" role="tab" aria-selected="false" aria-controls="d3-kopi-cup" data-src="assets/multimedia/3d/kopi-cup.glb">Kopi cup</button>
+                  <button class="d3-tab" type="button" role="tab" aria-selected="false" aria-controls="d3-mamak-stool" data-src="assets/multimedia/3d/mamak-stool.glb">Mamak stool</button>
+                </div>
+                <div class="d3-panel" id="d3-kopitiam-set" role="tabpanel">
+                  <h4>Kopitiam set</h4>
+                  <p>A marble-top kopitiam table with two mamak stools and a kopi cup, ready for AR so a café owner can see the set in their own shop.</p>
+                  <ul><li>3,310 triangles for the whole set</li><li>About 1.1 × 1.2 m of floor space</li><li>Real-world size with baked textures</li></ul>
+                </div>
+                <div class="d3-panel" id="d3-kopitiam-table" role="tabpanel" hidden>
+                  <h4>Kopitiam table</h4>
+                  <p>A round marble top on a dark wooden base with a foot ring.</p>
+                  <ul><li>812 triangles</li><li>66 cm wide, 74 cm tall</li></ul>
+                </div>
+                <div class="d3-panel" id="d3-kopi-cup" role="tabpanel" hidden>
+                  <h4>Kopi cup and saucer</h4>
+                  <p>The classic kopitiam cup and saucer with a green rim.</p>
+                  <ul><li>898 triangles</li><li>15 cm across</li></ul>
+                </div>
+                <div class="d3-panel" id="d3-mamak-stool" role="tabpanel" hidden>
+                  <h4>Mamak stool</h4>
+                  <p>The classic kopitiam stool, modelled at its real size so it can sit in an interior scene or appear in AR.</p>
+                  <ul><li>36 × 36 × 45 cm, real-world size</li><li>800 triangles</li><li>Worn plastic look with baked textures</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d3-block">
+            <h3 class="video-group-title">Interior visualization</h3>
+            <p class="d3-lead">A typical Malaysian condo living room (4 × 5 m), built from the floor plan, so the client sees the finished room before renovation starts.</p>
+            <figure class="frame d3-shot d3-shot-wide"><img src="assets/multimedia/3d/condo-before-after.webp" alt="Floor plan next to the finished 3D render of a condo living room" width="1920" height="1080" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="d3-shots">
+              <figure class="frame d3-shot"><img src="assets/multimedia/3d/condo-living-wide.webp" alt="Wide view of the condo living room" width="1920" height="1080" loading="lazy" onerror="this.hidden=true"></figure>
+              <figure class="frame d3-shot"><img src="assets/multimedia/3d/condo-living-sofa.webp" alt="Sofa corner of the condo living room" width="1920" height="1080" loading="lazy" onerror="this.hidden=true"></figure>
+              <figure class="frame d3-shot"><img src="assets/multimedia/3d/condo-living-detail.webp" alt="Close-up detail of the condo living room" width="1920" height="1080" loading="lazy" onerror="this.hidden=true"></figure>
+            </div>
+            <figure class="d3-walkthrough">
+              <div class="frame d3-video"><video src="assets/multimedia/3d/condo-walkthrough.mp4" poster="assets/multimedia/3d/condo-walkthrough.webp" controls playsinline preload="none" width="1280" height="720" aria-label="Walkthrough video of the condo living room"></video></div>
+              <figcaption>12-second walkthrough video</figcaption>
+            </figure>
+          </div>
+
+          <div class="d3-block">
+            <h3 class="video-group-title">3D product ad</h3>
+            <div class="d3-ad">
+              <div class="frame d3-video d3-video-tall"><video src="assets/multimedia/3d/kelapandan-product-ad.mp4" poster="assets/multimedia/3d/kelapandan-product-ad.webp" controls muted loop playsinline preload="none" width="720" height="1280" aria-label="3D product ad for a pandan coconut drink"></video></div>
+              <div class="d3-panel">
+                <h4>Kelapandan Pandan Coconut Cooler</h4>
+                <p>A 10-second vertical ad for TikTok, Instagram Reels and YouTube Shorts: a drink bottle on a podium with pandan leaves, coconut and ice flying around it. Kelapandan is a made-up brand I created for this sample.</p>
+                <ul><li>Vertical 1080 × 1920, 10 seconds</li><li>Glass, liquid and ice made in 3D</li></ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -235,10 +321,11 @@
     <div class="lightbox-inner"><button class="lightbox-close" type="button" aria-label="Close design viewer">×</button><p id="lightbox-label" class="sr-only">Design viewer</p><button class="lightbox-control lightbox-prev" type="button" aria-label="Previous design">←</button><figure><img data-lightbox-image alt=""><div class="media-placeholder" data-lightbox-placeholder hidden>Design unavailable</div><figcaption><span data-lightbox-counter>1 / 1</span><span data-lightbox-caption></span></figcaption></figure><button class="lightbox-control lightbox-next" type="button" aria-label="Next design">→</button></div>
   </div>
 
-  <script src="js/projects-data.js?v=202612062321"></script>
-  <script src="js/multimedia-data.js?v=202612062321"></script>
-  <script src="js/main.js?v=202612062321"></script>
-  <script src="js/chat-data.js?v=202612062321"></script>
-  <script src="js/chat.js?v=202612062321"></script>
+  <script src="js/projects-data.js?v=202612070156"></script>
+  <script src="js/multimedia-data.js?v=202612070156"></script>
+  <script src="js/main.js?v=202612070156"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <script src="js/chat-data.js?v=202612070156"></script>
+  <script src="js/chat.js?v=202612070156"></script>
 </body>
 </html>

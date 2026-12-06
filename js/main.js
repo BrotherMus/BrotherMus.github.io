@@ -168,7 +168,8 @@
 
     gallery.hidden = !groups.length;
     gallery.innerHTML = groups.map(function (group) {
-      return '<div class="video-group"><h3 class="video-group-title">' + escapeHtml(group.title) + '</h3><div class="video-grid">' +
+      // `vertical: true` in the data shows the group as tall 9:16 reels (TikTok-style videos).
+      return '<div class="video-group' + (group.vertical ? ' is-vertical' : '') + '"><h3 class="video-group-title">' + escapeHtml(group.title) + '</h3><div class="video-grid">' +
         group.videos.filter(hasVideo).map(videoCardMarkup).join('') + '</div></div>';
     }).join('');
 
@@ -466,15 +467,15 @@
     });
   }
 
-  // Creative page: category tabs (All / Video / Graphic design) show only the sections marked with that data-cat.
-  // "about" sections (the overview) only show under All. #video and #graphic-design in the URL open that tab.
+  // Creative page: category tabs (All / Video / Graphic design / 3D) show only the sections marked with that data-cat.
+  // "about" sections (the overview) only show under All. #video, #graphic-design and #3d in the URL open that tab.
   function initCategoryTabs() {
     const tabs = Array.prototype.slice.call(document.querySelectorAll('[data-cat-filter]'));
     if (!tabs.length) return;
     const parts = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
     const bar = document.querySelector('.cat-bar');
     const header = document.querySelector('.site-header');
-    const hashFor = { video: '#video', design: '#graphic-design' };
+    const hashFor = { video: '#video', design: '#graphic-design', '3d': '#3d' };
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function scrollToCategory(category, smooth) {
@@ -516,8 +517,28 @@
     });
   }
 
+  // Creative page, 3D: the model tabs swap the file in <model-viewer> and show that model's notes.
+  function initModelTabs() {
+    document.querySelectorAll('[data-models]').forEach(function (box) {
+      const viewer = box.querySelector('model-viewer');
+      const tabs = Array.prototype.slice.call(box.querySelectorAll('.d3-tab'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (other) {
+            const on = other === tab;
+            other.setAttribute('aria-selected', String(on));
+            const panel = document.getElementById(other.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+          if (viewer && viewer.getAttribute('src') !== tab.dataset.src) viewer.setAttribute('src', tab.dataset.src);
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initCategoryTabs();
+    initModelTabs();
     initNavDropdowns();
     renderProjectIndex();
     renderGames();
