@@ -19,7 +19,7 @@
       {
         id: 'now',
         q: 'What do you do right now?',
-        a: 'I\'m a Game Designer / Developer at Goolee Sdn. Bhd. I also run Musidev Games, my game studio since 2022, and I co-founded Double Scape Studios in 2026.',
+        a: 'I run Musidev Games, my game studio since 2022, and Double Scape Studios, which I co-founded in 2026. Until November 2026 I was also a Game Designer / Developer at Goolee Sdn. Bhd.',
         links: [{ label: 'My studios', href: './#studio' }]
       },
       {

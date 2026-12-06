@@ -43,7 +43,7 @@
       context: 'Goolee and earlier creative experience',
       period: '2021 to present',
       roles: [
-        'Create graphic assets, presentation materials and product-support content at Goolee.',
+        'Created graphic assets, presentation materials and product-support content at Goolee.',
         'Prepare technical documents and commercialization materials for MDEC milestones 2 and 3.',
         'Graphic Designer Intern at ZKE Upcycling Design, supporting graphics, marketing content and branding.'
       ],
@@ -95,17 +95,17 @@
         'Lead technical work and support team members across multiple projects.',
         'Supervise interns, assign tasks, review deliverables and provide Unity/C# guidance.',
         'Manage client requirements, project scope, timelines and technical implementation at Musidev Games.',
-        'Support Goolee commercialization work and MDEC milestone 2 and 3 delivery materials.',
+        'Supported Goolee commercialization work and MDEC milestone 2 and 3 delivery materials.',
         'Mentored 14 interns: 9 at Goolee and 5 at Musidev Games, including university interns from Japan.',
         'Technical lead for eSport Goolee, intern projects and AppsGoolee.',
-        'Shape team planning at Goolee, including how interns are onboarded and what comes next for the company.'
+        'Shaped team planning at Goolee, including how interns are onboarded and what comes next for the company.'
       ],
       contributions: [
         'Translate requirements into practical development tasks and milestones.',
         'Coordinate project work, technical documentation, presentations and supporting materials.',
         'Review, debug and integrate work produced by team members.',
         'Support demonstrations, exhibitions, device setup and stakeholder engagement.',
-        'Set up and run devices for most Goolee events, including Techlympics.',
+        'Set up and ran devices for most Goolee events, including Techlympics.',
         'Keep product, technical and commercialization work connected through delivery.'
       ],
       tools: ['Project coordination', 'Technical documentation', 'Deliverable review', 'Client communication', 'Intern mentoring'],
@@ -114,9 +114,9 @@
   ];
 
   global.EXPERIENCE_TIMELINE = [
-    { period: '2023 to present', company: 'Goolee Sdn. Bhd.', title: 'Game Designer / Developer', summary: 'Unity games, interactive products, product-support content and commercialization support.' },
     { period: '2026 to present', company: 'Double Scape Studios', title: 'Co-Founder & Lead Developer', summary: 'Websites, web apps and games for Malaysian businesses, with Musidev Games as the games unit.' },
     { period: '2022 to present', company: 'Musidev Games', title: 'Founder & Technical Lead', summary: 'Game, web and interactive projects from concept through delivery.' },
+    { period: '2023 to Nov 2026', company: 'Goolee Sdn. Bhd.', title: 'Game Designer / Developer', summary: 'Unity games, interactive products, product-support content and commercialization support.' },
     { period: '2022 to 2023', company: 'Esolved MSC Sdn. Bhd.', title: 'Unity Game Developer', summary: 'Metaverse, racing-game gameplay and interactive 3D work.' },
     { period: '2022', company: 'Neo Verse Sdn. Bhd.', title: 'Unity Game Developer', summary: 'KeaFarm.io gameplay, game-design documentation, blockchain integration and intern guidance.' }
   ];
